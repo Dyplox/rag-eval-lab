@@ -6,7 +6,9 @@ from typing import Any
 
 import pytest
 
-from rag_eval_lab.dataset import DatasetError, GoldenItem, load_golden
+from rag_eval_lab.dataset import Category, DatasetError, GoldenItem, load_golden
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _item(**overrides: Any) -> dict[str, Any]:
@@ -25,6 +27,17 @@ def _write(tmp_path: Path, *lines: str) -> Path:
     path = tmp_path / "golden.jsonl"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
+
+
+def test_the_committed_golden_dataset_is_valid() -> None:
+    items = load_golden(REPO_ROOT / "datasets" / "golden.jsonl")
+
+    assert len(items) >= 4
+    assert {item.category for item in items} >= {
+        Category.FACTUAL,
+        Category.MULTI_HOP,
+        Category.OUT_OF_DOMAIN,
+    }
 
 
 def test_loads_items_and_skips_blank_lines(tmp_path: Path) -> None:
