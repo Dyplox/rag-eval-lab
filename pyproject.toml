@@ -10,6 +10,9 @@ requires-python = ">=3.12"
 dependencies = ["pydantic>=2.10"]
 keywords = ["rag", "llm", "evals", "llm-evaluation", "qa", "testing", "pytest"]
 
+[project.scripts]
+rag-eval-lab = "rag_eval_lab.cli:main"
+
 [project.urls]
 Repository = "https://github.com/Dyplox/rag-eval-lab"
 
